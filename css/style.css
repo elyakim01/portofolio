@@ -294,3 +294,8 @@ nav{margin-left:auto}
 
 /* jarak scroll ke judul Sertifikasi */
 #sertifikasi{scroll-margin-top:44px}
+
+/* tanpa logo: menu di kiri, Generate di kanan (desktop); Generate kiri, ☰ kanan (HP) */
+nav{margin-left:0}
+.hr{margin-left:auto}
+@media(max-width:900px){.hr{width:100%;justify-content:space-between;margin-left:0}}
