@@ -13,13 +13,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
 <div id="prog"></div>
 <header class="top"><div class="wrap">
   <a href="#top" class="logo">Elyakim<em>.</em></a>
-  <nav id="nav" aria-label="Navigasi utama"><a href="#tentang" data-n="01">Tentang</a><a href="#pengalaman" data-n="02">Pengalaman</a><a href="#proyek" data-n="03">Proyek</a><a href="#skill" data-n="04">Skill</a><a href="#prestasi" data-n="05">Prestasi</a><a href="#kontak" class="cv">Hubungi saya</a></nav>
+  <nav id="nav" aria-label="Navigasi utama"><a href="#tentang" data-n="01">Tentang</a><a href="#pengalaman" data-n="02">Pengalaman</a><a href="#proyek" data-n="03">Proyek</a><a href="#prestasi" data-n="04">Prestasi</a><a href="#sertifikasi" data-n="05">Sertifikasi</a><a href="#kontak" class="cv">Hubungi saya</a></nav>
   <div class="hr"><div data-gd></div>
     <button type="button" class="mbtn" id="mbtn" aria-label="Buka menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button></div>
 </div></header>
@@ -70,20 +70,15 @@
   <div class="pg" id="pg"></div>
 </div></section>
 
-<section id="skill"><div class="wrap">
-  <div class="sh"><div class="num rv">04 / Keahlian</div><h2 class="rv">Perangkat kerja <em>saya.</em></h2></div>
-  <div class="tabs rv" id="tabs"></div><div class="tiles" id="tiles"></div>
-</div></section>
-
 <section id="prestasi"><div class="wrap">
-  <div class="sh"><div class="num rv">05 / Prestasi</div><h2 class="rv">Prestasi <em>&amp; penghargaan.</em></h2></div>
+  <div class="sh"><div class="num rv">04 / Prestasi</div><h2 class="rv">Prestasi <em>&amp; penghargaan.</em></h2></div>
   <div class="al" id="al"></div>
-  <div class="cl rv">Sertifikasi</div>
+  <div class="cl rv" id="sertifikasi">Sertifikasi</div>
   <div class="cg" id="cg"></div>
 </div></section>
 
 <section id="kontak" style="padding-bottom:0"><div class="wrap">
-  <div class="ct rv"><div class="num">06 / Kontak</div><h2>Mari <em>terhubung.</em></h2>
+  <div class="ct rv"><div class="num">05 / Kontak</div><h2>Mari <em>terhubung.</em></h2>
     <p>Terbuka untuk peluang di bidang administrasi, data, operasional, dan teknologi.</p>
     <div class="cb"><a class="w" href="https://mail.google.com/mail/?view=cm&amp;to=elyakim.01na@gmail.com" target="_blank" rel="noopener">Email saya</a><a href="https://wa.me/6287750206133" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.linkedin.com/in/elyakim-nahampun-48015a429/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/elyakim01_/" target="_blank" rel="noopener">Instagram</a></div></div>
 </div></section>
@@ -92,7 +87,26 @@
 
 <div class="mo" id="mo" aria-hidden="true"><div class="mp" role="dialog" aria-modal="true"><button class="mx" id="mx" aria-label="Tutup">✕</button><div id="mc"></div></div></div>
 
+<script>
+/* menu HP: berdiri sendiri, tidak bergantung pada app.js */
+(function(){
+  var nv=document.getElementById('nav'),mb=document.getElementById('mbtn');
+  if(!nv||!mb)return;
+  function shut(){nv.classList.remove('open');mb.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Buka menu');}
+  mb.addEventListener('click',function(e){
+    e.stopImmediatePropagation();e.stopPropagation();
+    var on=!nv.classList.contains('open');
+    [].forEach.call(document.querySelectorAll('.gd.open'),function(g){g.classList.remove('open');});
+    shut();
+    if(on){nv.classList.add('open');mb.classList.add('open');mb.setAttribute('aria-expanded','true');mb.setAttribute('aria-label','Tutup menu');}
+  },true);
+  nv.addEventListener('click',function(e){if(e.target.closest('a'))shut();});
+  document.addEventListener('click',function(e){if(!e.target.closest('#nav,#mbtn'))shut();});
+  window.addEventListener('keydown',function(e){if(e.key==='Escape')shut();});
+  window.addEventListener('resize',function(){if(window.innerWidth>900)shut();});
+})();
+</script>
 <script src="js/data.js?v=2"></script>
-<script src="js/app.js?v=4"></script>
+<script src="js/app.js?v=6"></script>
 </body>
 </html>
