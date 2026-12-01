@@ -291,3 +291,6 @@ nav{margin-left:auto}
   .hr{gap:8px}
   .gb{padding:9px 14px}
 }
+
+/* jarak scroll ke judul Sertifikasi */
+#sertifikasi{scroll-margin-top:44px}
