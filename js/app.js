@@ -206,6 +206,20 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   links.forEach(function (a) { var s = D.querySelector(a.getAttribute('href')); if (s) sp.observe(s); });
 
+  /* ===== menu navigasi HP ===== */
+  var nv = $('nav'), mb = $('mbtn');
+  function closeN() { nv.classList.remove('open'); mb.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); mb.setAttribute('aria-label', 'Buka menu'); }
+  mb.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var on = !nv.classList.contains('open');
+    closeG(); closeN();
+    if (on) { nv.classList.add('open'); mb.classList.add('open'); mb.setAttribute('aria-expanded', 'true'); mb.setAttribute('aria-label', 'Tutup menu'); }
+  });
+  nv.addEventListener('click', function (e) { if (e.target.closest('a')) closeN(); });
+  D.addEventListener('click', function (e) { if (!e.target.closest('#nav')) closeN(); });
+  W.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeN(); });
+  W.addEventListener('resize', function () { if (W.innerWidth > 900) closeN(); });
+
   /* ===== menu Generate CV (header + footer) ===== */
   var CVM = [['admin', 'Administrasi &amp; Data', 'Pengelolaan data, dokumen, Excel'],
              ['logistik', 'Warehouse &amp; Logistik', 'Inbound, inventory, outbound'],
@@ -238,7 +252,7 @@
     g.querySelector('.gb').addEventListener('click', function (e) {
       e.stopPropagation();
       var on = !g.classList.contains('open');
-      closeG();
+      closeG(); closeN();
       if (on) { g.classList.add('open'); this.setAttribute('aria-expanded', 'true'); }
     });
   });
