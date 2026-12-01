@@ -73,19 +73,6 @@
       '<div class="cr">' + logoBox(c, 'xs') + '<div><h3>' + c.t + '</h3>' + (sub ? '<small>' + sub + '</small>' : '') + '</div></div></button>';
   }).join('');
 
-  /* ===== tab keahlian ===== */
-  var tn = Object.keys(P.skills);
-  function safe(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
-  function tiles(idx) {
-    $('tiles').innerHTML = P.skills[tn[idx]].map(function (s, i) {
-      return '<div class="tile" style="animation-delay:' + (i * 60) + 'ms"><i>' + s[0] + '</i>' + s[1] + '</div>';
-    }).join('');
-    [].forEach.call($('tabs').children, function (b) { b.classList.toggle('on', +b.dataset.i === idx); });
-  }
-  $('tabs').innerHTML = tn.map(function (n, i) { return '<button class="tab" data-i="' + i + '">' + safe(n) + '</button>'; }).join('');
-  $('tabs').addEventListener('click', function (e) { var b = e.target.closest('.tab'); if (b) tiles(+b.dataset.i); });
-  tiles(0);
-
   /* ===== modal detail ===== */
   var mo = $('mo'), lastFocus = null;
   function openM(it, k) {
@@ -206,20 +193,6 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   links.forEach(function (a) { var s = D.querySelector(a.getAttribute('href')); if (s) sp.observe(s); });
 
-  /* ===== menu navigasi HP ===== */
-  var nv = $('nav'), mb = $('mbtn');
-  function closeN() { nv.classList.remove('open'); mb.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); mb.setAttribute('aria-label', 'Buka menu'); }
-  mb.addEventListener('click', function (e) {
-    e.stopPropagation();
-    var on = !nv.classList.contains('open');
-    closeG(); closeN();
-    if (on) { nv.classList.add('open'); mb.classList.add('open'); mb.setAttribute('aria-expanded', 'true'); mb.setAttribute('aria-label', 'Tutup menu'); }
-  });
-  nv.addEventListener('click', function (e) { if (e.target.closest('a')) closeN(); });
-  D.addEventListener('click', function (e) { if (!e.target.closest('#nav')) closeN(); });
-  W.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeN(); });
-  W.addEventListener('resize', function () { if (W.innerWidth > 900) closeN(); });
-
   /* ===== menu Generate CV (header + footer) ===== */
   var CVM = [['admin', 'Administrasi &amp; Data', 'Pengelolaan data, dokumen, Excel'],
              ['logistik', 'Warehouse &amp; Logistik', 'Inbound, inventory, outbound'],
@@ -252,7 +225,7 @@
     g.querySelector('.gb').addEventListener('click', function (e) {
       e.stopPropagation();
       var on = !g.classList.contains('open');
-      closeG(); closeN();
+      closeG();
       if (on) { g.classList.add('open'); this.setAttribute('aria-expanded', 'true'); }
     });
   });
