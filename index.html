@@ -13,13 +13,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 <div id="prog"></div>
 <header class="top"><div class="wrap">
   <a href="#top" class="logo">Elyakim<em>.</em></a>
-  <nav id="nav"><a href="#tentang">Tentang</a><a href="#pengalaman">Pengalaman</a><a href="#proyek">Proyek</a><a href="#skill">Skill</a><a href="#prestasi">Prestasi</a><div data-gd></div><a href="#kontak" class="cv">Hubungi saya</a></nav>
+  <nav id="nav" aria-label="Navigasi utama"><a href="#tentang" data-n="01">Tentang</a><a href="#pengalaman" data-n="02">Pengalaman</a><a href="#proyek" data-n="03">Proyek</a><a href="#skill" data-n="04">Skill</a><a href="#prestasi" data-n="05">Prestasi</a><a href="#kontak" class="cv">Hubungi saya</a></nav>
+  <div class="hr"><div data-gd></div>
+    <button type="button" class="mbtn" id="mbtn" aria-label="Buka menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button></div>
 </div></header>
 
 <main id="top">
@@ -59,7 +61,7 @@
 </div></section>
 
 <section id="pengalaman"><div class="wrap">
-  <div class="sh"><div class="num rv">02 / Pengalaman</div><h2 class="rv">Pengalaman <em>berlapis.</em></h2></div>
+  <div class="sh"><div class="num rv">02 / Pengalaman</div><h2 class="rv">Pengalaman <em>kerja.</em></h2></div>
   <div class="stack" id="stack"></div>
 </div></section>
 
@@ -91,6 +93,6 @@
 <div class="mo" id="mo" aria-hidden="true"><div class="mp" role="dialog" aria-modal="true"><button class="mx" id="mx" aria-label="Tutup">✕</button><div id="mc"></div></div></div>
 
 <script src="js/data.js?v=2"></script>
-<script src="js/app.js?v=3"></script>
+<script src="js/app.js?v=4"></script>
 </body>
 </html>
