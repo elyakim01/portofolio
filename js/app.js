@@ -36,7 +36,7 @@
   function logoBox(it, cls) {
     var nm = it.s || it.iss || it.t;
     var ini = String(nm).replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase();
-    var b = it.logo ? IMG_DIR + it.logo : (it.k === 'Sertifikasi' ? '' : base(it));
+    var b = it.logo ? IMG_DIR + it.logo : (it.k === 'Sertifikasi' || it.k === 'Pelatihan' ? '' : base(it));
     return '<div class="clogo' + (cls ? ' ' + cls : '') + '"><span>' + ini + '</span>' + (b ? img(b, nm + ' logo') : '') + '</div>';
   }
 
@@ -67,11 +67,16 @@
       '</h3><span>' + a.d + '</span><u>Detail →</u></button>';
   }).join('');
 
-  $('cg').innerHTML = P.cert.map(function (c, i) {
-    var sub = [c.iss, c.d].filter(Boolean).join(' · ');
-    return '<button class="cc rv" data-k="cert" data-i="' + i + '">' + slot(base(c), c.t, 'Gambar sertifikat') +
-      '<div class="cr">' + logoBox(c, 'xs') + '<div><h3>' + c.t + '</h3>' + (sub ? '<small>' + sub + '</small>' : '') + '</div></div></button>';
-  }).join('');
+  function certHtml(kind) {
+    return P.cert.map(function (c, i) {
+      if (c.k !== kind) return '';
+      var sub = [c.iss, c.d].filter(Boolean).join(' · ');
+      return '<button class="cc rv" data-k="cert" data-i="' + i + '">' + slot(base(c), c.t, 'Gambar sertifikat') +
+        '<div class="cr">' + logoBox(c, 'xs') + '<div><h3>' + c.t + '</h3>' + (sub ? '<small>' + sub + '</small>' : '') + '</div></div></button>';
+    }).join('');
+  }
+  $('cg').innerHTML = certHtml('Sertifikasi');
+  $('cp').innerHTML = certHtml('Pelatihan');
 
   /* ===== modal detail ===== */
   var mo = $('mo'), lastFocus = null;
