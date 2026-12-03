@@ -206,7 +206,7 @@ var PORTFOLIO = {
     {
       id: 'ibm-data',
       logo: 'logo-ibm',
-      k: 'Pelatihan',
+      k: 'Sertifikasi',
       t: 'IBM Data Fundamentals',
       d: 'September 2026',
       iss: 'IBM SkillsBuild',
@@ -217,7 +217,7 @@ var PORTFOLIO = {
     {
       id: 'ibm-pm',
       logo: 'logo-ibm',
-      k: 'Pelatihan',
+      k: 'Sertifikasi',
       t: 'IBM Project Management Fundamentals',
       d: 'September 2026',
       iss: 'IBM SkillsBuild',
@@ -228,7 +228,7 @@ var PORTFOLIO = {
     {
       id: 'ibm-genai',
       logo: 'logo-ibm',
-      k: 'Pelatihan',
+      k: 'Sertifikasi',
       t: 'IBM Getting Started with Generative AI',
       d: 'September 2026',
       iss: 'IBM SkillsBuild',
