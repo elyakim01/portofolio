@@ -319,3 +319,11 @@ nav{margin-left:0}
 .rpl{position:absolute;border-radius:50%;background:var(--ac);opacity:.2;transform:scale(0);animation:tap .7s ease-out forwards;pointer-events:none}
 .btn.p .rpl,.cb a.w .rpl{background:#fff;opacity:.35}
 @keyframes tap{to{transform:scale(1);opacity:0}}
+
+/* ===== pita sambutan di paling atas ===== */
+.wb{background:var(--ac);color:#fff;overflow:hidden;height:34px;display:flex;align-items:center;font-size:.78rem;font-weight:500;letter-spacing:.05em}
+.wt{display:flex;gap:28px;width:max-content;white-space:nowrap;animation:wi 4.5s cubic-bezier(.15,.7,.3,1) both,wm 110s linear 4.5s infinite}
+.wt span:nth-child(even){color:#ffb48f}
+@keyframes wi{from{transform:translateX(100vw)}to{transform:none}}
+@keyframes wm{to{transform:translateX(-50%)}}
+@media(max-width:640px){.wb{height:32px;font-size:.74rem}.wt{animation:wi 4s cubic-bezier(.15,.7,.3,1) both,wm 90s linear 4s infinite}}
