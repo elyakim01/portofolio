@@ -304,14 +304,19 @@ nav{margin-left:0}
 /* Hubungi saya di menu: hanya di HP (di desktop sudah ada tombolnya di hero) */
 @media(min-width:901px){nav a.cv{display:none}}
 
-/* ===== animasi air: setetes jatuh di hero lalu riak (sekali) ===== */
+/* ===== animasi air: tetes jatuh lalu riak, berulang tiap 8 detik ===== */
 .wat{position:absolute;left:46%;top:46%;width:0;height:0;z-index:0;pointer-events:none;--rs:640px}
 .wat i{position:absolute;opacity:0;display:block}
-.wat .dp{left:-9px;top:-9px;width:18px;height:18px;background:linear-gradient(135deg,#17a37c,var(--ac));border-radius:0 50% 50% 50%;transform:rotate(45deg);animation:dropfall 1.1s cubic-bezier(.55,0,1,.7) .6s forwards}
-@keyframes dropfall{0%{transform:translateY(-520px) rotate(45deg);opacity:0}10%{opacity:1}72%{transform:translateY(0) rotate(45deg);opacity:1}74%,100%{transform:translateY(0) rotate(45deg) scale(.2);opacity:0}}
-.wat .rp{left:calc(var(--rs) / -2);top:calc(var(--rs) / -2);width:var(--rs);height:var(--rs);border-radius:50%;border:2px solid rgba(15,122,92,.6);transform:scale(0);animation:ripple 2.2s cubic-bezier(.2,.6,.3,1) forwards}
-.wat .r1{animation-delay:1.36s}.wat .r2{animation-delay:1.66s}.wat .r3{animation-delay:1.96s}
-@keyframes ripple{0%{transform:scale(0);opacity:1}100%{transform:scale(1);opacity:0}}
+.wat .dp{left:-9px;top:-9px;width:18px;height:18px;background:linear-gradient(135deg,#17a37c,var(--ac));border-radius:0 50% 50% 50%;transform:rotate(45deg);animation:dropfall 8s linear .6s infinite}
+@keyframes dropfall{0%{transform:translateY(-520px) rotate(45deg);opacity:0;animation-timing-function:cubic-bezier(.55,0,1,.7)}1.2%{opacity:1}9%{transform:translateY(0) rotate(45deg);opacity:1}9.3%,100%{transform:translateY(0) rotate(45deg) scale(.2);opacity:0}}
+.wat .rp{left:calc(var(--rs) / -2);top:calc(var(--rs) / -2);width:var(--rs);height:var(--rs);border-radius:50%;border:2px solid rgba(15,122,92,.6);transform:scale(0)}
+.wat .r1{animation:rip1 8s cubic-bezier(.2,.6,.3,1) .6s infinite}
+.wat .r2{animation:rip2 8s cubic-bezier(.2,.6,.3,1) .6s infinite}
+.wat .r3{animation:rip3 8s cubic-bezier(.2,.6,.3,1) .6s infinite}
+@keyframes rip1{0%,9%{transform:scale(0);opacity:0}9.01%{transform:scale(0);opacity:1}36.5%,100%{transform:scale(1);opacity:0}}
+@keyframes rip2{0%,12.7%{transform:scale(0);opacity:0}12.71%{transform:scale(0);opacity:1}40.2%,100%{transform:scale(1);opacity:0}}
+@keyframes rip3{0%,16.5%{transform:scale(0);opacity:0}16.51%{transform:scale(0);opacity:1}44%,100%{transform:scale(1);opacity:0}}
+.hero.off .wat i{animation-play-state:paused}
 @media(max-width:860px){.wat{left:50%;top:34%;--rs:440px}}
 
 /* ===== riak saat diketuk ===== */
