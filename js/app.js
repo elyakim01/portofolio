@@ -198,6 +198,20 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   links.forEach(function (a) { var s = D.querySelector(a.getAttribute('href')); if (s) sp.observe(s); });
 
+  /* ===== tetes air: pindah titik jatuh tiap putaran, jeda saat hero tak terlihat ===== */
+  (function () {
+    var dp = D.querySelector('.wat .dp'), wat = D.querySelector('.wat'), hero = D.querySelector('.hero');
+    if (!dp || !wat) return;
+    dp.addEventListener('animationiteration', function () {
+      var m = W.innerWidth <= 860;
+      wat.style.left = (m ? 25 + Math.random() * 50 : 28 + Math.random() * 42) + '%';
+      wat.style.top = (m ? 20 + Math.random() * 28 : 30 + Math.random() * 34) + '%';
+    });
+    if (hero && 'IntersectionObserver' in W) {
+      new IntersectionObserver(function (es) { hero.classList.toggle('off', !es[0].isIntersecting); }).observe(hero);
+    }
+  })();
+
   /* ===== riak air saat diketuk ===== */
   if (!W.matchMedia('(prefers-reduced-motion:reduce)').matches) {
     D.addEventListener('pointerdown', function (e) {
