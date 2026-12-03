@@ -197,6 +197,7 @@
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   links.forEach(function (a) { var s = D.querySelector(a.getAttribute('href')); if (s) sp.observe(s); });
+  var kt = D.getElementById('kontak'); if (kt) sp.observe(kt);   /* menu tidak menyala saat di Kontak */
 
   /* ===== tetes air: pindah titik jatuh tiap putaran, jeda saat hero tak terlihat ===== */
   (function () {
@@ -215,7 +216,7 @@
   /* ===== riak air saat diketuk ===== */
   if (!W.matchMedia('(prefers-reduced-motion:reduce)').matches) {
     D.addEventListener('pointerdown', function (e) {
-      var t = e.target.closest && e.target.closest('.btn,.cb a,.gb,.pc,.cc,.ar,.more');
+      var t = e.target.closest && e.target.closest('.btn,.cb a,.gb,.pc,.cc,.ar,.more,.kr');
       if (!t) return;
       var r = t.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2;
       var s = D.createElement('span');
