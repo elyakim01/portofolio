@@ -184,7 +184,7 @@ var PORTFOLIO = {
     {
       id: 'excel-dashboard',
       logo: 'logo-simplilearn',
-      k: 'Sertifikasi',
+      k: 'Pelatihan',
       t: 'Excel Dashboard for Beginners',
       d: 'November 2026',
       iss: 'Simplilearn SkillUP',
@@ -206,7 +206,7 @@ var PORTFOLIO = {
     {
       id: 'ibm-data',
       logo: 'logo-ibm',
-      k: 'Sertifikasi',
+      k: 'Pelatihan',
       t: 'IBM Data Fundamentals',
       d: 'September 2026',
       iss: 'IBM SkillsBuild',
@@ -217,7 +217,7 @@ var PORTFOLIO = {
     {
       id: 'ibm-pm',
       logo: 'logo-ibm',
-      k: 'Sertifikasi',
+      k: 'Pelatihan',
       t: 'IBM Project Management Fundamentals',
       d: 'September 2026',
       iss: 'IBM SkillsBuild',
@@ -228,7 +228,7 @@ var PORTFOLIO = {
     {
       id: 'ibm-genai',
       logo: 'logo-ibm',
-      k: 'Sertifikasi',
+      k: 'Pelatihan',
       t: 'IBM Getting Started with Generative AI',
       d: 'September 2026',
       iss: 'IBM SkillsBuild',
@@ -239,7 +239,7 @@ var PORTFOLIO = {
     {
       id: 'gnik-self-efficacy',
       logo: 'logo-gnik',
-      k: 'Sertifikasi',
+      k: 'Pelatihan',
       t: 'Essential Skills: Self Efficacy',
       d: 'November 2026',
       iss: 'GNIK',
@@ -250,7 +250,7 @@ var PORTFOLIO = {
     {
       id: 'gnik-digital-literacy',
       logo: 'logo-gnik',
-      k: 'Sertifikasi',
+      k: 'Pelatihan',
       t: 'Essential Skills: Digital Literacy',
       d: 'November 2026',
       iss: 'GNIK',
@@ -261,7 +261,7 @@ var PORTFOLIO = {
     {
       id: 'gnik-social-influence',
       logo: 'logo-gnik',
-      k: 'Sertifikasi',
+      k: 'Pelatihan',
       t: 'Essential Skills: Social Influence',
       d: 'November 2026',
       iss: 'GNIK',
