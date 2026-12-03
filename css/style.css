@@ -299,3 +299,14 @@ nav{margin-left:auto}
 nav{margin-left:0}
 .hr{margin-left:auto}
 @media(max-width:900px){.hr{width:100%;justify-content:space-between;margin-left:0}}
+
+/* desktop: menu di kiri, tombol aksi (Hubungi saya + Generate) rapat di kanan */
+@media(min-width:901px){
+  nav{flex:1}
+  nav a.cv{margin-left:auto}
+  .hr{margin-left:12px}
+}
+@media(max-width:900px){nav a.cv{margin-left:0}}
+
+/* Hubungi saya di menu: hanya di HP (di desktop sudah ada tombolnya di hero) */
+@media(min-width:901px){nav a.cv{display:none}}
