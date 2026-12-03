@@ -198,6 +198,20 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   links.forEach(function (a) { var s = D.querySelector(a.getAttribute('href')); if (s) sp.observe(s); });
 
+  /* ===== riak air saat diketuk ===== */
+  if (!W.matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    D.addEventListener('pointerdown', function (e) {
+      var t = e.target.closest && e.target.closest('.btn,.cb a,.gb,.pc,.cc,.ar,.more');
+      if (!t) return;
+      var r = t.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2;
+      var s = D.createElement('span');
+      s.className = 'rpl';
+      s.style.cssText = 'width:' + d + 'px;height:' + d + 'px;left:' + (e.clientX - r.left - d / 2) + 'px;top:' + (e.clientY - r.top - d / 2) + 'px';
+      s.addEventListener('animationend', function () { s.remove(); });
+      t.appendChild(s);
+    }, { passive: true });
+  }
+
   /* ===== menu Generate CV (header + footer) ===== */
   var CVM = [['admin', 'Administrasi &amp; Data', 'Pengelolaan data, dokumen, Excel'],
              ['logistik', 'Warehouse &amp; Logistik', 'Inbound, inventory, outbound'],
